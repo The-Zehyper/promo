@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arus — Tumbler baja 900 ml</title>
+<meta name="description" content="Arus, tumbler baja tahan karat 900 ml. Putar, tarik, dan lihat produknya dalam 3D.">
+<meta name="theme-color" content="#ececec">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+<link rel="preload" href="assets/models/orange.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<noscript><style>[data-r],.w i,.top{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-therm" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <a class="logo" href="#top">arus</a>
+  <nav><a href="#fitur">Fitur</a><a href="#galeri">Warna</a><a href="#spesifikasi">Spesifikasi</a></nav>
+  <button id="mute" type="button" aria-label="Matikan suara" aria-pressed="false">
+    <svg class="on"><use href="#i-vol"/></svg><svg class="off"><use href="#i-mute"/></svg>
+  </button>
+</header>
+
+<!-- Layer 3D: terpisah dari halaman, tetap di belakang semua konten -->
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<main>
+<section id="top" class="s hero">
+  <div class="c">
+    <p class="lab" data-r>Tumbler baja tahan karat, 900 ml</p>
+    <h1 data-split>Dingin dari pagi sampai sore.</h1>
+    <p class="lead" data-r>Isolasi vakum dinding ganda, tutup rapat, dan pegangan yang pas di tangan. Putar botolnya sebelum memilih.</p>
+    <div class="act" data-r><a class="btn" href="#galeri">Pilih warna <svg><use href="#i-arrow"/></svg></a><span class="hint">Tarik botol untuk memutar, cubit untuk zoom</span></div>
+  </div>
+</section>
+
+<section id="fitur" class="s r">
+  <div class="c">
+    <div class="rule" data-r><span>Fitur</span><span>2 / 6</span></div>
+    <h2 data-split>Dirancang untuk dibawa seharian.</h2>
+    <ul class="feat">
+      <li data-r><svg><use href="#i-therm"/></svg><div><h3>Isolasi vakum</h3><p>Es batu bertahan hingga 12 jam, minuman panas tetap hangat 6 jam.</p></div></li>
+      <li data-r><svg><use href="#i-drop"/></svg><div><h3>Tutup anti tumpah</h3><p>Tutup putar dengan penutup sedotan yang rapat saat masuk tas.</p></div></li>
+      <li data-r><svg><use href="#i-shield"/></svg><div><h3>Baja 18/8, bebas BPA</h3><p>Tidak menyerap bau, tidak mengubah rasa minuman.</p></div></li>
+      <li data-r><svg><use href="#i-leaf"/></svg><div><h3>Pakai ulang</h3><p>Satu tumbler menggantikan ratusan botol plastik sekali pakai.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="keunggulan" class="s l">
+  <div class="c">
+    <div class="rule" data-r><span>Keunggulan</span><span>3 / 6</span></div>
+    <h2 class="big" data-split>Dingin 12 jam. Satu tangan. Bertahun-tahun.</h2>
+    <dl class="stats">
+      <div data-r><dt>12 jam</dt><dd>Tetap dingin</dd></div>
+      <div data-r><dt>900 ml</dt><dd>Kapasitas</dd></div>
+      <div data-r><dt>18/8</dt><dd>Baja tahan karat</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="galeri" class="s gal">
+  <div class="stick">
+    <div class="c">
+      <div class="rule" data-r><span>Warna</span><span>4 / 6</span></div>
+      <h2 data-split>Tiga warna, satu bentuk.</h2>
+    </div>
+    <div class="sw" data-r role="group" aria-label="Pilih warna">
+      <button type="button" data-v="orange" aria-pressed="true"><i style="background:#f28a36"></i>Oranye</button>
+      <button type="button" data-v="white" aria-pressed="false" disabled><i style="background:#f4f4f0"></i>Putih</button>
+      <button type="button" data-v="blue" aria-pressed="false" disabled><i style="background:#2b2b2b"></i>Arang</button>
+    </div>
+  </div>
+</section>
+
+<section id="spesifikasi" class="s r">
+  <div class="c">
+    <div class="rule" data-r><span>Spesifikasi</span><span>5 / 6</span></div>
+    <h2 data-split>Angka yang bisa Anda cek.</h2>
+    <table class="spec">
+      <tr data-r><th>Kapasitas</th><td>900 ml</td></tr>
+      <tr data-r><th>Tinggi dengan tutup</th><td>24 cm</td></tr>
+      <tr data-r><th>Diameter badan</th><td>9,5 cm</td></tr>
+      <tr data-r><th>Bahan</th><td>Baja tahan karat 18/8</td></tr>
+      <tr data-r><th>Isolasi</th><td>Vakum dinding ganda</td></tr>
+      <tr data-r><th>Tutup</th><td>Putar, sedotan dengan penutup</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="testimoni" class="s l">
+  <div class="c">
+    <div class="rule" data-r><span>Testimoni</span><span>6 / 6</span></div>
+    <h2 data-split>Kata mereka yang memakainya.</h2>
+    <div class="quotes">
+      <blockquote data-r><p>Es batu jam 7 pagi, jam 5 sore masih ada. Itu saja alasannya.</p><cite>Dina, desainer</cite></blockquote>
+      <blockquote data-r><p>Masuk cup holder mobil dan tidak tumpah di tas.</p><cite>Raka, pekerja lapangan</cite></blockquote>
+      <blockquote data-r><p>Pegangannya enak. Saya bawa ke gym dan kantor setiap hari.</p><cite>Mira, pelatih kebugaran</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="pesan" class="s cta">
+  <div class="c">
+    <h2 class="big" data-split>Bawa arus ke mana saja.</h2>
+    <p class="lead" data-r>Pilih warna, lalu pesan. Pengiriman ke seluruh Indonesia.</p>
+    <a class="btn" href="#" data-r>Pesan sekarang <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+</main>
+<footer><span>arus</span><span>Tumbler baja 900 ml</span><span>2026</span></footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
